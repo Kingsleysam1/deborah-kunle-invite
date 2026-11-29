@@ -291,8 +291,8 @@ body.opened #music{display:grid}
 /* ================= photograph hero ================= */
 .arch-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
 .arch-scrim{position:absolute;inset:0;pointer-events:none;background:
-  linear-gradient(180deg, rgba(28,9,44,.62) 0%, rgba(28,9,44,.30) 16%, rgba(28,9,44,0) 34%,
-    rgba(30,10,46,.28) 56%, rgba(34,13,52,.82) 78%, rgba(20,6,32,.96) 100%)}
+  linear-gradient(180deg, rgba(26,20,14,.55) 0%, rgba(26,20,14,.22) 17%, rgba(26,20,14,0) 35%,
+    rgba(24,18,14,.26) 55%, rgba(22,16,12,.80) 78%, rgba(18,13,10,.95) 100%)}
 .arch{background:#1E0C2E}
 .arch-art{mix-blend-mode:normal;opacity:.95}
 .hero-top{position:absolute;top:5.5%;left:0;right:0;z-index:2;text-align:center;padding:0 8%}
@@ -363,6 +363,9 @@ body.opened #music{display:grid}
 
 /* ================= hero: photograph or illustrated arch ================= */
 .arch.photo .art-full{display:none}
+/* over a photograph the florals read as clutter in full colour — carry them
+   as pale gold so they frame the picture instead of competing with it */
+.arch.photo .art-corners{opacity:.55;filter:saturate(.18) sepia(.5) brightness(1.2)}
 .arch.plain .art-corners{display:none}
 .arch.plain{background:
   radial-gradient(65% 40% at 50% 14%, rgba(255,253,255,.75), transparent 72%),
@@ -828,7 +831,7 @@ const CONFIG = {
 
   /* Portrait for the arch. Leave empty for the illustrated floral arch;
      set to e.g. "img/hero.jpg" once a photograph is in place. */
-  heroPhoto: "",
+  heroPhoto: "img/hero.jpg",
 
   /* --- the families, in the order the card lists them --- */
   familyA: "Late Mr and Mrs Nathaniel Osundiran",
@@ -859,7 +862,8 @@ const CONFIG = {
              {c:"#8FBFE8",n:"Sky Blue"},{c:"#A9A9A9",n:"Ash"} ],
 
   /* --- photographs: paths under img/. Empty hides the gallery. --- */
-  gallery: [],
+  gallery: ["img/g1.jpg","img/g2.jpg","img/g3.jpg","img/g4.jpg",
+            "img/g5.jpg","img/g6.jpg","img/g7.jpg","img/g8.jpg"],
 
   /* --- rsvp: each entry gives a WhatsApp button and a tap-to-call link --- */
   rsvpNote: "We would be honoured to share this special day with you.",
